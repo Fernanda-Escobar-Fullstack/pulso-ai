@@ -8,11 +8,17 @@ Built as a deep learning capstone with **FastAPI, Python, Next.js, React, TypeSc
 
 ## Product walkthrough
 
-[![Watch the illustrated Pulso workflow](docs/assets/workflow-cover.png)](docs/assets/pulso-workflow.mp4)
+[![Watch the Pulso interface walkthrough](docs/assets/workflow-cover.jpg)](docs/assets/pulso-workflow.mp4)
 
-[Watch the 42-second walkthrough](docs/assets/pulso-workflow.mp4)
+[Watch the 60-second walkthrough](docs/assets/pulso-workflow.mp4) · [Browse the complete screenshot gallery](docs/screenshots.md)
 
-The video illustrates the architecture and a sample conversation. It is an authored explanation, not a recording of a live Gemini session. The application interface and example conversation are in Spanish.
+The walkthrough uses screenshots of the running application with a fictional business. The chat screenshot shows a real Gemini response to a demo question. The action preview was captured before confirmation. The interface is in Spanish and the walkthrough captions are in English.
+
+| Dashboard | Product catalog |
+| --- | --- |
+| [![Dashboard](docs/demo/public/screenshots/dashboard.jpg)](docs/demo/public/screenshots/dashboard.jpg) | [![Products](docs/demo/public/screenshots/products.jpg)](docs/demo/public/screenshots/products.jpg) |
+| **Financial analysis** | **Live Gemini chat** |
+| [![Financial analysis](docs/demo/public/screenshots/analysis.jpg)](docs/demo/public/screenshots/analysis.jpg) | [![Live Gemini chat](docs/demo/public/screenshots/chat-live.jpg)](docs/demo/public/screenshots/chat-live.jpg) |
 
 ## What Pulso does
 
@@ -24,7 +30,7 @@ The video illustrates the architecture and a sample conversation. It is an autho
 
 ## Scope and limitations
 
-Pulso is a student MVP. It does not track live inventory stock, provide local model inference, or export a production accounting sheet. AI responses can be incorrect. Existing evaluation cases include failures involving inconsistent receipt totals, unsupported financial answers and inappropriate provider output. Review proposed changes and verify important figures independently.
+Pulso is a student MVP. It does not track live inventory stock, provide local model inference, or export a production accounting sheet. AI responses can be incorrect. The controlled red-team evaluation passed 15 of 18 cases. In two cases, the backend displayed a fabricated price or an inappropriate response supplied by a deliberately compromised test provider. In one case it offered a confirmation for a sale without flagging a contradictory extracted total. No write occurred in those three cases during the evaluation. These results describe the test scenarios and do not establish how frequently Gemini produces such outputs. Review proposed changes and verify important figures independently.
 
 Gemini requires an API key, network access and an available model. Provider availability, quotas and charges depend on the account. Pulso reports token usage when available and does not estimate provider charges. This repository is intended for local evaluation. A public production deployment requires additional security and operational review.
 
@@ -154,6 +160,7 @@ The runner uses temporary SQLite data and a controlled provider by default. Live
 | `scripts/` | Local configuration and fictional demo catalog utilities |
 | `docs/demo/` | Editable Remotion source for the walkthrough |
 | `docs/assets/` | Walkthrough video and cover |
+| `docs/screenshots.md` | Gallery of the running application |
 
 The optional demo catalog uses fictional data for a business named `Demo Kitchen` in BOB. Its scripts require explicit business and owner IDs and can modify that business. Use only with a disposable demo database.
 
@@ -163,7 +170,6 @@ The optional demo catalog uses fictional data for a business named `Demo Kitchen
 cd docs/demo
 npm ci
 npx remotion render PulsoDemo ../assets/pulso-workflow.mp4
-npx remotion still PulsoDemo ../assets/workflow-cover.png --frame=55
 ```
 
 The video source is separate from the application runtime.

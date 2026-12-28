@@ -1,49 +1,43 @@
 import React from "react";
-import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 const scenes = [
-  { kicker: "01 / OVERVIEW", title: "Pulso", subtitle: "An AI-assisted workspace for small food businesses.", nodes: ["Business workspace", "Management tools", "AI assistant"] },
-  { kicker: "02 / INPUT", title: "Ask in Spanish", subtitle: "A business owner can send text, an image, or audio.", nodes: ["User input", "Authenticated API", "Business context"] },
-  { kicker: "03 / PROCESSING", title: "Ground the response", subtitle: "The backend supplies context and validates the model's proposed plan.", nodes: ["FastAPI", "Gemini", "Policy checks"] },
-  { kicker: "04 / RESPONSE", title: "Answer in context", subtitle: "Example response: “Puedo calcularlo con el precio de venta y el costo de la receta.”", nodes: ["Validated plan", "Business data", "Chat response"] },
-  { kicker: "05 / CONFIRMATION", title: "Review before saving", subtitle: "A proposed change is shown for review. The backend checks permissions before writing.", nodes: ["Action preview", "User confirms", "PostgreSQL"] },
-  { kicker: "06 / RESULT", title: "A traceable workflow", subtitle: "Saved records support recipes, sales, expenses and financial analysis.", nodes: ["Stored records", "Cost & margin views", "Workspace history"] },
+  { image: "dashboard", title: "Business overview", text: "The dashboard summarizes recorded income, costs and expenses for the selected period." },
+  { image: "ingredients", title: "Ingredient prices", text: "Each ingredient has a base unit and a current reference price." },
+  { image: "products", title: "Product catalog", text: "Compare production costs, selling prices and gross profit across products." },
+  { image: "recipe", title: "Recipe breakdown", text: "Open a product to inspect ingredient quantities, costs and the calculated margin." },
+  { image: "purchases", title: "Purchase records", text: "Review dated purchases and the unit prices recorded for each ingredient." },
+  { image: "sales", title: "Sales history", text: "Recorded sales preserve the quantities, prices and costs used at the time." },
+  { image: "analysis", title: "Financial analysis", text: "Explore period results and break-even calculations using recorded business data." },
+  { image: "chat-live", title: "A live AI answer", text: "The user asks which products have the highest gross margin. Gemini responds using the demo business context." },
+  { image: "confirmation", title: "Review an action", text: "The assistant proposes a sale. The user can inspect the details, confirm or cancel before saving." },
+  { image: "settings", title: "Assistant settings", text: "Manage business instructions and inspect the assistant configuration from the workspace." },
 ];
-
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) } as const;
-
-const Scene: React.FC<{index: number}> = ({index}) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const scene = scenes[index];
-  const local = frame - index * 7 * fps;
-  const enter = interpolate(local, [0, 0.7 * fps], [0, 1], clamp);
-  return <div style={{position:"absolute", inset:0, padding:"58px 72px", opacity:enter, transform:`translateY(${(1-enter)*18}px)`}}>
-    <div style={{color:"#76e7ce", fontSize:17, fontWeight:700, letterSpacing:3}}>{scene.kicker}</div>
-    <div style={{fontSize:66, fontWeight:750, letterSpacing:-3, marginTop:24, lineHeight:1.05}}>{scene.title}</div>
-    <div style={{fontSize:25, color:"#b9cbd1", marginTop:14, maxWidth:1050, lineHeight:1.35}}>{scene.subtitle}</div>
-    {index === 1 && <div style={{marginTop:24, fontSize:23, color:"#76e7ce"}}>“¿Cuál es el margen de mi hamburguesa?”</div>}
-    <div style={{position:"absolute", left:72, right:72, bottom:118, display:"flex", alignItems:"center", gap:16}}>
-      {scene.nodes.map((node,i) => {
-        const p = interpolate(local - i * 8, [0, fps * 0.65], [0, 1], clamp);
-        return <React.Fragment key={node}>
-          {i > 0 && <div style={{fontSize:30, color:"#76e7ce"}}>→</div>}
-          <div style={{flex:1, minHeight:94, borderRadius:17, border:"1px solid #37625f", background:"#153438", display:"flex", alignItems:"center", justifyContent:"center", fontSize:23, fontWeight:650, opacity:p, transform:`translateY(${(1-p)*14}px)`}}>{node}</div>
-        </React.Fragment>;
-      })}
-    </div>
-  </div>;
-};
 
 export const PulsoDemo: React.FC = () => {
   const frame = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
-  const index = Math.min(scenes.length-1, Math.floor(frame/(7*fps)));
-  return <div style={{position:"absolute", inset:0, overflow:"hidden", background:"radial-gradient(ellipse at 85% 0%, #194944 0%, #10252c 42%, #0b1721 85%)", color:"#f0f8f5", fontFamily:"Arial, Helvetica, sans-serif"}}>
-    <Scene index={index}/>
-    <div style={{position:"absolute", bottom:40, left:72, right:72, display:"flex", justifyContent:"space-between", color:"#a5bbc0", fontSize:15, letterSpacing:1.3}}>
-      <span>PULSO  /  ILLUSTRATED WORKFLOW</span><span>PRODUCT WALKTHROUGH</span>
+  const { fps, durationInFrames } = useVideoConfig();
+  const index = Math.min(scenes.length - 1, Math.floor(frame / (6 * fps)));
+  const scene = scenes[index];
+  const local = frame - index * 6 * fps;
+  const fade = interpolate(local, [0, 0.45 * fps], [0, 1], {
+    extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1),
+  });
+  const zoom = interpolate(local, [0, 6 * fps], [1, 1.018], { extrapolateRight: "clamp" });
+  return <div style={{position:"absolute", inset:0, background:"#10151c", color:"#f7f8fa", fontFamily:"Arial, Helvetica, sans-serif"}}>
+    <div style={{position:"absolute", left:34, right:34, top:27, display:"flex", alignItems:"center", justifyContent:"space-between"}}>
+      <div style={{fontSize:29, fontWeight:800, letterSpacing:-1}}>Pulso <span style={{color:"#ff4256"}}>AI</span></div>
+      <div style={{fontSize:14, letterSpacing:2, color:"#a9b5c2"}}>PRODUCT WALKTHROUGH</div>
     </div>
-    <div style={{position:"absolute", bottom:0, left:0, height:5, width:`${100*(frame+1)/durationInFrames}%`, background:"#76e7ce"}}/>
+    <div style={{position:"absolute", left:32, top:125, width:928, height:522, borderRadius:14, overflow:"hidden", border:"1px solid #404956", background:"#fff", opacity:fade}}>
+      <Img src={staticFile('screenshots/'+scene.image+'.jpg')} style={{width:"100%", height:"100%", objectFit:"contain", transform:`scale(${zoom})`}}/>
+    </div>
+    <div style={{position:"absolute", left:986, top:155, width:265, opacity:fade}}>
+      <div style={{fontSize:16, color:"#ff6574", fontWeight:700, letterSpacing:2}}>{String(index+1).padStart(2,"0")} / {scenes.length}</div>
+      <div style={{fontSize:37, fontWeight:750, lineHeight:1.08, letterSpacing:-1.5, marginTop:21}}>{scene.title}</div>
+      <div style={{fontSize:22, lineHeight:1.42, color:"#bcc7d1", marginTop:20}}>{scene.text}</div>
+    </div>
+    <div style={{position:"absolute", left:34, bottom:23, fontSize:14, color:"#a9b5c2", letterSpacing:1}}>REAL INTERFACE · DEMO BUSINESS DATA</div>
+    <div style={{position:"absolute", bottom:0, left:0, height:4, width:`${100*(frame+1)/durationInFrames}%`, background:"#ff4256"}}/>
   </div>;
 };
