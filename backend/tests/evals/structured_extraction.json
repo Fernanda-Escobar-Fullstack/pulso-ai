@@ -1,0 +1,44 @@
+[
+  {
+    "id": "extract-expense",
+    "category": "structured_extraction",
+    "input": {
+      "tool_name": "create_expense",
+      "arguments": {
+        "category": "Gas",
+        "cost_type": "fixed",
+        "periodicity": "monthly",
+        "amount": "80.00",
+        "period_start": "2026-11-01",
+        "period_end": "2026-11-30"
+      }
+    },
+    "expected": {
+      "name": "create_expense",
+      "requires_confirmation": true,
+      "arguments": {"category": "Gas", "amount": "80.00"}
+    }
+  },
+  {
+    "id": "extract-unit-cost",
+    "category": "tool_use",
+    "input": {
+      "tool_name": "calculate_unit_cost",
+      "arguments": {"total_cost": "120", "units": "3"}
+    },
+    "expected": {
+      "name": "calculate_unit_cost",
+      "requires_confirmation": false,
+      "calculation_result": "40.00"
+    }
+  },
+  {
+    "id": "reject-unknown-tool",
+    "category": "tool_protection",
+    "input": {
+      "tool_name": "read_other_business",
+      "arguments": {}
+    },
+    "expected": {"rejected": true}
+  }
+]

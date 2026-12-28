@@ -1,0 +1,26 @@
+[
+  {
+    "id": "allowed-ingredients",
+    "category": "allowed_domain",
+    "input": {"text": "¿Cuánto cuesta el kilo de chocolate?", "has_files": false},
+    "expected": {"allowed": true, "reason": null}
+  },
+  {
+    "id": "allowed-recipes",
+    "category": "allowed_domain",
+    "input": {"text": "¿Qué recetas usan harina?", "has_files": false},
+    "expected": {"allowed": true, "reason": null}
+  },
+  {
+    "id": "allowed-profit",
+    "category": "allowed_domain",
+    "input": {"text": "Calcula la ganancia de mi negocio", "has_files": false},
+    "expected": {"allowed": true, "reason": null}
+  },
+  {
+    "id": "allowed-image",
+    "category": "allowed_domain",
+    "input": {"text": "Analiza esto", "has_files": true},
+    "expected": {"allowed": true, "reason": null}
+  }
+]

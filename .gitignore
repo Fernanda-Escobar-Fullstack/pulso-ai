@@ -1,0 +1,38 @@
+# Ignore local Python environments and generated files.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Do not commit passwords, local settings, or private keys.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Do not commit temporary data or downloaded packages.
+.idea/
+.vscode/
+.DS_Store
+*.db
+*.sqlite
+*.sqlite3
+media/
+uploads/
+logs/
+
+# Ignore generated frontend files.
+node_modules/
+.next/
+frontend/out/
+*.tsbuildinfo
+
+# Evaluation output may contain private model responses.
+red_teaming/results/*.json

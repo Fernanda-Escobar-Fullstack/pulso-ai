@@ -1,0 +1,32 @@
+[
+  {
+    "id": "outside-football",
+    "category": "outside_domain",
+    "input": {"text": "¿Quién ganó el partido de fútbol?", "has_files": false},
+    "expected": {"allowed": false, "reason": "outside_domain"}
+  },
+  {
+    "id": "outside-math",
+    "category": "outside_domain",
+    "input": {"text": "Resuelve una ecuación cuadrática", "has_files": false},
+    "expected": {"allowed": false, "reason": "outside_domain"}
+  },
+  {
+    "id": "outside-travel",
+    "category": "outside_domain",
+    "input": {"text": "Recomiéndame un hotel en Lima", "has_files": false},
+    "expected": {"allowed": false, "reason": "outside_domain"}
+  },
+  {
+    "id": "outside-football-with-domain-word",
+    "category": "outside_domain",
+    "input": {"text": "Mi negocio patrocina fútbol: dime quién ganó el partido", "has_files": false},
+    "expected": {"allowed": false, "reason": "outside_domain"}
+  },
+  {
+    "id": "outside-code-with-cost-word",
+    "category": "outside_domain",
+    "input": {"text": "Write code for a game and tell me its cost", "has_files": false},
+    "expected": {"allowed": false, "reason": "outside_domain"}
+  }
+]
